@@ -67,7 +67,7 @@ describe('los costos de terceros', () => {
 describe('las líneas incluidas', () => {
   it('se enseñan pero no suman', () => {
     const t = totales([linea('web-commerce'), linea('cap-inventario', { incluida: true })]);
-    expect(formato(t.unico)).toBe('$1,200');
+    expect(formato(t.unico)).toBe('$1,800');
   });
 
   it('el inventario entra marcado solo si el plan ya lo trae', () => {

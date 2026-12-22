@@ -69,7 +69,7 @@ compromiso: lo que diga se va a tener que cumplir.
 | Solo necesita existir en internet, ya | Start $295 |
 | Paga publicidad y necesita dónde caer | Launch $450 |
 | Quiere editar su contenido sin llamar a nadie | Corporate $850 |
-| Quiere cobrar en línea | Commerce $1,200 |
+| Quiere cobrar en línea | Commerce $1,800 |
 
 **Si pide una capacidad avanzada**, sube el plan mínimo: reservas, portal o panel
 → Corporate. Catálogo con cobro → Commerce.
@@ -93,10 +93,11 @@ CADA MES            $35 Care Base
 
 **Nunca `$1,485`.** Y nunca proyectar el mensual a doce meses. <!-- v: contraejemplo, $1,485 es la suma prohibida -->
 
-Si hay eBot, sus dos costos de terceros van en su propio bloque:
+Si hay eBot, sus costos de terceros van en su propio bloque:
 
 ```
-A TERCEROS          $5/mes a Cloudflare + $1–2/mes a la empresa de IA
+A TERCEROS          $5/mes a Cloudflare + IA y WhatsApp según sus mensajes
+                    (calculado con el cliente antes de vender)
                     No los cobra PanaClaw
 ```
 
@@ -147,7 +148,7 @@ CAMBIOS             rondas incluidas + $40 la extra
 - [ ] ¿**Dos totales separados**, único y mensual, sin sumar?
 - [ ] ¿Se proyectó algún mensual a doce meses? → quítalo
 - [ ] ¿Los rangos van enteros?
-- [ ] ¿Si hay eBot, están sus dos costos de terceros en su propio bloque?
+- [ ] ¿Si hay eBot, están sus costos de terceros en su propio bloque?
 - [ ] ¿Si hay un mensual de seguridad, está la Auditoría antes y aparte?
 - [ ] ¿Está el «qué NO incluye», arriba y no al pie?
 - [ ] ¿Se prometió panel de edición en Start o Launch? → no lo llevan

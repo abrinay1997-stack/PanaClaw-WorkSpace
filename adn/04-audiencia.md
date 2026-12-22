@@ -86,7 +86,7 @@ sepa usarla.
 
 **Lo que abre la conversación:** **Yappy**. Que pueda cobrar como cobra hoy.
 
-**Producto:** Commerce ($1,200) — ya trae catálogo con control de stock
+**Producto:** Commerce ($1,800) — ya trae catálogo con control de stock
 incluido en el precio. No se le suma el Control de inventario: pagar los
 $550 encima de Commerce sería pagar dos veces por lo mismo, y es el error
 que el cotizador bloquea antes de dejar emitir una propuesta
@@ -111,9 +111,9 @@ preguntan si es un bot, lo admite».
 
 **Producto:** eBot ($499)
 **Objeción principal:** «¿por qué $499 si esto en otro lado es una mensualidad?»
-**Respuesta:** porque no se alquila. Y los dos costos recurrentes ($5 de nube +
-$1–2 de IA) **se publican siempre**, porque un producto que anuncia pago único y
-calla dos cuentas mensuales es justo la letra chica que la marca dice no tener.
+**Respuesta:** porque no se alquila. Y los costos recurrentes ($5 de nube, más
+IA y WhatsApp según los mensajes) **se publican siempre**, porque un producto que anuncia pago único y
+calla las cuentas mensuales es justo la letra chica que la marca dice no tener.
 
 ---
 

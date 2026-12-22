@@ -78,7 +78,7 @@ Sitios web, pago único, 50% al empezar y 50% al entregar:
 · Start $295, entrega 72 h, 4–5 secciones, sin panel de edición
 · Launch $450, entrega 4–5 días, 7 secciones a medida, 2 rondas de cambios
 · Corporate $850, entrega 8–12 días, hasta 10 páginas, con panel, 3 rondas
-· Commerce $1,200, entrega 15–20 días, tienda con Yappy, 4 rondas
+· Commerce $1,800, entrega 15–20 días, tienda con Yappy, 4 rondas
 · Ronda de cambios extra: $40
 
 Capacidades avanzadas, pago único, se suman a un plan:
@@ -88,7 +88,8 @@ Capacidades avanzadas, pago único, se suman a un plan:
 
 eBot (bot para WhatsApp, Instagram, Messenger y Telegram): $499 pago único,
 sin mensualidad nuestra, entrega 3–5 días. El cliente paga aparte $5 al mes a
-Cloudflare y $1–2 al mes a la empresa de IA que elija. Esos dos costos SIEMPRE
+Cloudflare, más la IA y WhatsApp según sus mensajes (se calcula con cada
+cliente antes de vender). Esos costos SIEMPRE
 se mencionan junto al precio.
 
 Seguridad web: Auditoría de Seguridad $80–$150, pago único, informe en 5 días,

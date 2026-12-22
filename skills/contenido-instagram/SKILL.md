@@ -139,8 +139,8 @@ Por publicación, y en este orden:
 
 **Toda cifra se copia de [`datos/precios.json`](../../datos/precios.json) en el
 momento de escribirla**, no de memoria. Y un importe único no se suma nunca a uno
-mensual: eBot es `$499` de una vez, y aparte los `$5` al mes de la nube y los
-`$1–2` al mes de la llave de inteligencia artificial.
+mensual: eBot es `$499` de una vez, y aparte los `$5` al mes de la nube, más la
+inteligencia artificial y WhatsApp según los mensajes que reciba.
 
 ### Paso 4 · Asignar la escena a cada pieza
 

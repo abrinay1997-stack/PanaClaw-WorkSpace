@@ -50,7 +50,7 @@ Es el plan que sustituye al WordPress de $1,200 de las agencias.
 - Publicación y dominio incluidos
 - **3 rondas de cambios**
 
-### PanaClaw Commerce · $1,200 · 15–20 días
+### PanaClaw Commerce · $1,800 · 15–20 días
 
 Todo lo de Corporate, más catálogo, carrito y cobro en línea. Pensado para el
 negocio panameño que quiere vender sin depender de las redes.

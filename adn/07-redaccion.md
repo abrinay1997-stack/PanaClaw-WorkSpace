@@ -106,8 +106,8 @@ falta hace: al lado de una cifra.
 ✗  eBot: $499, pago único.
 ✓  eBot: $499, pago único, porque no se alquila. El programa ya está hecho;
    los $499 son montarlo en tu cuenta y no se repiten. Lo que sigue pagando
-   cada mes no lo cobramos nosotros: $5 de la nube y $1–2 de la llave de
-   inteligencia artificial.
+   cada mes no lo cobramos nosotros: $5 de la nube, y la inteligencia
+   artificial y WhatsApp según tus mensajes. Lo calculamos antes de que compres.
 ```
 
 **Regla:** toda cifra que pueda parecer arbitraria lleva su porqué a menos de una

@@ -62,8 +62,8 @@
       {
         "slug": "commerce",
         "nombre": "PanaClaw Commerce",
-        "precio": 1200,
-        "precioTexto": "$1,200",
+        "precio": 1800,
+        "precioTexto": "$1,800",
         "entrega": "15–20 días",
         "rondasCambios": 4,
         "secciones": "Corporate + tienda",
@@ -89,7 +89,7 @@
   },
 
   "ebot": {
-    "$nota": "Pago único a PanaClaw. NO hay mensualidad nuestra. Los dos costos recurrentes se pagan a terceros y se publican siempre junto al precio: callarlos es la letra chica que la marca dice no tener.",
+    "$nota": "Pago único a PanaClaw. NO hay mensualidad nuestra. Los costos recurrentes se pagan a terceros y se publican siempre junto al precio. Solo la nube lleva cifra; la IA y WhatsApp dependen de los mensajes y se calculan con cada cliente antes de vender: callarlos es la letra chica que la marca dice no tener.",
     "nombre": "eBot",
     "precio": 499,
     "precioTexto": "$499",
@@ -107,9 +107,15 @@
       },
       {
         "concepto": "El cerebro que piensa",
-        "precioTexto": "$1–2 al mes",
+        "precioTexto": "según tus mensajes",
         "aQuien": "La empresa de IA que elija el cliente",
         "obligatorio": true
+      },
+      {
+        "concepto": "Los mensajes de WhatsApp",
+        "precioTexto": "según tus mensajes",
+        "aQuien": "Meta",
+        "obligatorio": false
       }
     ]
   },

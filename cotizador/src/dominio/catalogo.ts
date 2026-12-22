@@ -239,7 +239,6 @@ const rondaExtra: Item = item(
 
 const costosDeEbot: CostoTercero[] = precios.ebot.costosDeTerceros.map((costo) => ({
   concepto: costo.concepto,
-  precio: leer(costo.precioTexto),
   precioTexto: costo.precioTexto,
   aQuien: costo.aQuien,
 }));

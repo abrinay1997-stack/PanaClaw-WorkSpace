@@ -48,7 +48,7 @@ bastante baja como para decidirse dentro de un anuncio:
 | Tibio | Auditoría $80–$150 | Público distinto: el que ya tiene sitio |
 | Decisión | El que estuviera cotizando | — |
 
-**Commerce ($1,200) y Care no se anuncian en frío.** El primero necesita un
+**Commerce ($1,800) y Care no se anuncian en frío.** El primero necesita un
 recorrido; el segundo solo le sirve a quien ya es cliente.
 
 ---
@@ -80,7 +80,7 @@ Cuatro arquitecturas. Cualquier petición real es una de estas o una combinació
 
 **Para:** el que no da abasto con los mensajes. Público distinto de los tres de
 arriba: puede no necesitar web.
-**Ángulo:** pago único, sin mensualidad. **Con los dos costos de terceros
+**Ángulo:** pago único, sin mensualidad. **Con los costos de terceros
 publicados en la misma pieza.**
 **Destino:** `/ebot/`.
 **Se mide:** envíos del formulario con eBot elegido.

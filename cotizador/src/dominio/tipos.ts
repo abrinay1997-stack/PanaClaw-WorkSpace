@@ -73,7 +73,7 @@ export interface Item {
 /** Un costo recurrente que el cliente paga a otra empresa, no a PanaClaw. */
 export interface CostoTercero {
   readonly concepto: string;
-  readonly precio: Dinero;
+  /** Puede no llevar cifra: «según tus mensajes» se calcula con cada cliente. */
   readonly precioTexto: string;
   readonly aQuien: string;
 }

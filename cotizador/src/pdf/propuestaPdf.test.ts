@@ -201,11 +201,12 @@ describe('la firma de la marca', () => {
     );
   });
 
-  it('con eBot publica los dos costos de terceros y dice que no los cobra PanaClaw', () => {
+  it('con eBot publica los costos de terceros y dice que no los cobra PanaClaw', () => {
     const texto = textoDelPdf(generarPdf(propuesta([linea('web-launch'), linea('ebot')])));
     expect(texto).toContain('A TERCEROS');
     expect(texto).toContain('Cloudflare');
     expect(texto).toContain('$5 al mes');
+    expect(texto).toContain('según tus mensajes');
     expect(texto).toContain('no lo cobra PanaClaw');
   });
 

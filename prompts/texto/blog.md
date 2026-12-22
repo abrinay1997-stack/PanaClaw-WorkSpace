@@ -134,7 +134,7 @@ acaba de plantear. Se escribe como una frase más, no como un anuncio pegado
 al final:
 
 ```
-✓  Nuestros cuatro planes van de $295 a $1,200, con precio y fecha cerrados
+✓  Nuestros cuatro planes van de $295 a $1,800, con precio y fecha cerrados
    por escrito antes de empezar. Están publicados aquí, con lo que incluye
    cada uno.
 ```

@@ -70,7 +70,7 @@ export const NO_INCLUYE_POR_FAMILIA: Record<string, readonly string[]> = {
   web: ['Mantenimiento del sitio una vez entregado: eso es PanaClaw Care, y es aparte y opcional'],
   ebot: [
     'Una página web: eBot atiende tus mensajes, no reemplaza tu sitio',
-    'Las cuentas de terceros donde vive: la nube y la empresa de IA se pagan aparte y no las cobra PanaClaw',
+    'Las cuentas de terceros donde vive: la nube, la empresa de IA y WhatsApp se pagan aparte y no las cobra PanaClaw',
   ],
   seguridad: [
     'Mantenimiento, copias y actualizaciones: eso es PanaClaw Care',

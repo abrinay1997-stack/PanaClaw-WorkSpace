@@ -28,23 +28,27 @@ Tagline: **«Todos tus mensajes, en un solo lugar.»**
 
 ---
 
-## El precio, y los dos costos que no son nuestros
+## El precio, y los costos que no son nuestros
 
 Esta es la parte que **nunca se omite**. Un producto que anuncia pago único y
-calla dos cuentas mensuales es exactamente la letra chica que la marca dice no
+calla las cuentas mensuales es exactamente la letra chica que la marca dice no
 tener.
 
 | Concepto | Precio | A quién se paga |
 |---|---|---|
 | **Montaje eBot** | **$499** | **PanaClaw. Pago único.** |
 | La nube donde vive | $5 al mes | Cloudflare |
-| El cerebro que piensa | $1–2 al mes | La empresa de IA que elija el cliente |
+| El cerebro que piensa | Según tus mensajes | La empresa de IA que elija el cliente |
+| Los mensajes de WhatsApp | Según tus mensajes: Meta regala 1,000 respuestas al mes y cobra las demás | Meta |
 
-Los dos recurrentes van **con el mismo tamaño** que el precio principal, no en
+**El gasto por mensajes se calcula con cada cliente antes de vender**, con los
+mensajes que recibe de verdad. Nunca se da una cifra «normal» sin esa cuenta.
+
+Los recurrentes van **con el mismo tamaño** que el precio principal, no en
 una nota al pie. La cuenta se abre a nombre del cliente, con su tarjeta.
 
-**Y no se suman.** «$499 de una vez, más los $5 de la nube y lo que gaste tu
-llave de IA, que se pagan directo a esas dos empresas.» Nunca «$506». <!-- v: $506 es el contraejemplo que la frase prohíbe -->
+**Y no se suman.** «$499 de una vez, más los $5 de la nube y lo que gasten
+tus mensajes en IA y WhatsApp, que se paga directo a esas empresas.» Nunca «$506». <!-- v: $506 es el contraejemplo que la frase prohíbe -->
 
 ---
 
@@ -102,7 +106,7 @@ ventas convierte la primera sesión en una búsqueda del tesoro.
 2. **Las conversaciones son tuyas.** Se guardan en su base de datos y no se envían
    a nadie más. Los mensajes se borran solos a los 90 días; los clientes y lo
    pendiente se quedan hasta que él los borre.
-3. **Sin mensualidad nuestra.** No hay cuota de plataforma, ni límite de mensajes,
+3. **Sin mensualidad nuestra.** No hay cuota de plataforma, ni un tope de mensajes puesto por nosotros,
    ni un precio que suba el año que viene.
 
 ---
