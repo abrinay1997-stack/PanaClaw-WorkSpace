@@ -36,8 +36,9 @@ dieron un rango vago.
 
 **Producto:** Start ($295) → Launch ($450)
 **Objeción principal:** «¿y si me quedo corto con el más barato?»
-**Respuesta de la marca:** «Ampliar después cuesta lo mismo que haberlo hecho
-grande desde el principio, así que no pierdes nada por empezar por lo básico.»
+**Respuesta de la marca:** «Se puede ampliar después. Te decimos cuánto cuesta
+antes de hacerlo, y lo que ya tienes sigue siendo tuyo.» No se promete que
+ampliar cueste lo mismo.
 
 ---
 
