@@ -14,7 +14,7 @@
 #                           `migrar.yml`, que sí toca la base. Se guarda en
 #                           GitHub: Settings → Secrets and variables → Actions
 #                           → New repository secret.
-#   CLOUDFLARE_ACCOUNT_ID · opcional; solo si ese token ve más de una cuenta.
+#   CLOUDFLARE_ACCOUNT_ID · opcional; sin él se usa la cuenta donde ya vive el hub.
 #                           Se copia de la barra lateral del panel de Workers.
 #
 # La base de datos NO se toca aquí: sus migraciones tienen su propio flujo
@@ -81,12 +81,31 @@ jobs:
       - name: Construir
         run: npm run build
 
+      # Si la llave ve varias cuentas y no hay secreto que diga cuál, se usa la
+      # única donde el hub YA existe. Si no hay exactamente una, se para: es
+      # mejor no publicar que publicar en la cuenta equivocada.
       - name: Publicar
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          # Vacío cuando el token ve una sola cuenta, que es el caso corriente.
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            api=https://api.cloudflare.com/client/v4
+            encontradas=""
+            for cuenta in $(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/accounts" | jq -r '.result[]?.id'); do
+              if curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/accounts/$cuenta/workers/scripts" \
+                | jq -e 'any(.result[]?; .id == "hub-panaclaw")' > /dev/null; then
+                encontradas="$encontradas $cuenta"
+              fi
+            done
+            set -- $encontradas
+            if [ $# -ne 1 ]; then
+              echo "::error::El hub aparece en $# cuentas. Guarda CLOUDFLARE_ACCOUNT_ID como secreto del repositorio."
+              exit 1
+            fi
+            export CLOUDFLARE_ACCOUNT_ID="$1"
+          fi
+          npx wrangler deploy
 
       - name: Qué falta para que se pueda entrar
         run: |
