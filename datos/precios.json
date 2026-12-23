@@ -201,7 +201,7 @@
     "referenciaCompetencia": { "precioTexto": "$1,200", "concepto": "Lo que cobra una agencia por un WordPress equivalente al Corporate" }
   },
   "impuestos": {
-    "$nota": "El ITBMS no está incluido en ningún precio publicado: se suma aparte, sobre cada bloque por separado. El pago único y el mensual nunca se suman entre sí, ni con impuesto ni sin él.",
-    "itbms": { "nombre": "ITBMS", "tasa": 0.07, "texto": "ITBMS 7 %" }
+    "$nota": "Hoy NO se cobra ITBMS (`seCobra: false`): PanaClaw factura menos de B/.36,000 al año, el límite del Decreto Ejecutivo 84 de 2005, art. 5. Al acercarse a ese límite se pone en `true` y se suma aparte, sobre cada bloque por separado. El pago único y el mensual nunca se suman entre sí, ni con impuesto ni sin él.",
+    "itbms": { "nombre": "ITBMS", "seCobra": false, "tasa": 0.07, "texto": "ITBMS 7 %" }
   }
 }

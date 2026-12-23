@@ -15,7 +15,7 @@
 import { jsPDF } from 'jspdf';
 
 import { EMPRESA, type FormaDePago } from '../datos/empresa';
-import { catalogo, ITBMS, itemDe } from '../dominio/catalogo';
+import { catalogo, ITBMS, itemDe, TASA_ITBMS } from '../dominio/catalogo';
 import { conImpuesto, esCero, formato, formatoExacto, formatoMensual, type Dinero } from '../dominio/dinero';
 import { fechaLarga, sumarDias } from '../dominio/formato';
 import {
@@ -369,8 +369,11 @@ interface BloqueCifra {
   pie: string;
 }
 
-/** Lo que ocupa todo lo que va encima del pie: rótulo, dos renglones y el total. */
-const ALTO_CUERPO = 38;
+/**
+ * Lo que ocupa todo lo que va encima del pie: el rótulo y el total y, cuando se
+ * cobra ITBMS, los dos renglones de donde sale ese total.
+ */
+const ALTO_CUERPO = ITBMS.seCobra ? 38 : 23;
 
 /** Lo que mide una tarjeta: el cuerpo y el pie, completo. */
 function altoDeBloque(doc: jsPDF, bloque: BloqueCifra): number {
@@ -379,13 +382,13 @@ function altoDeBloque(doc: jsPDF, bloque: BloqueCifra): number {
 }
 
 /**
- * Una tarjeta clara con tres renglones: lo publicado, el impuesto y lo que de
- * verdad se paga. Cada total lleva el mismo sufijo que su cifra, para que el
+ * Una tarjeta clara con lo que de verdad se paga; si se cobra ITBMS, encima van
+ * lo publicado y el impuesto. Cada total lleva el mismo sufijo que su cifra, para que el
  * mensual no se lea como un pago único.
  */
 function bloqueCifra(hoja: Hoja, bloque: BloqueCifra & { alto: number }): void {
   const { doc } = hoja;
-  const { impuesto, total } = conImpuesto(bloque.base, ITBMS.tasa);
+  const { impuesto, total } = conImpuesto(bloque.base, TASA_ITBMS);
   const sufijo = bloque.rotulo === 'Cada mes' ? '/mes' : '';
   const izquierda = bloque.x + 7;
   const derecha = bloque.x + bloque.ancho - 7;
@@ -406,19 +409,23 @@ function bloqueCifra(hoja: Hoja, bloque: BloqueCifra & { alto: number }): void {
     escribir(doc, rotulo, izquierda, yy, { tamano: 9, color: COLOR.tintaSuave });
     escribir(doc, valor, derecha, yy, { tamano: 9, color: COLOR.negro, alineacion: 'right' });
   };
-  renglon('Subtotal', bloque.cifra, y + 16);
-  renglon(ITBMS.texto, `+ ${formatoExacto(impuesto)}${sufijo}`, y + 22);
+  if (ITBMS.seCobra) {
+    renglon('Subtotal', bloque.cifra, y + 16);
+    renglon(ITBMS.texto, `+ ${formatoExacto(impuesto)}${sufijo}`, y + 22);
+    regla(doc, izquierda, y + 25, bloque.ancho - 14, COLOR.negro, 0.35);
+  }
 
-  regla(doc, izquierda, y + 25, bloque.ancho - 14, COLOR.negro, 0.35);
-  escribir(doc, 'Total con ITBMS', izquierda, y + 32, { tamano: 9.5, color: COLOR.negro, negrita: true });
+  const rotuloTotal = ITBMS.seCobra ? 'Total con ITBMS' : 'Total';
+  const yTotal = y + ALTO_CUERPO - 6;
+  escribir(doc, rotuloTotal, izquierda, yTotal, { tamano: 9.5, color: COLOR.negro, negrita: true });
 
   // La cifra se encoge sola si el rango es largo: '$235.40–$395.90/mes' no cabe
   // al mismo cuerpo que '$909.50', y dejarlo desbordar rompería la tarjeta.
-  const cifraTotal = `${formatoExacto(total)}${sufijo}`;
-  const reservado = anchoDe(doc, 'Total con ITBMS', 9.5, true) + 6;
+  const cifraTotal = ITBMS.seCobra ? `${formatoExacto(total)}${sufijo}` : bloque.cifra;
+  const reservado = anchoDe(doc, rotuloTotal, 9.5, true) + 6;
   let tamano = 15;
   while (anchoDe(doc, cifraTotal, tamano, true) > bloque.ancho - 14 - reservado && tamano > 8) tamano -= 1;
-  escribir(doc, cifraTotal, derecha, y + 32.5, {
+  escribir(doc, cifraTotal, derecha, yTotal + 0.5, {
     tamano,
     color: COLOR.negro,
     negrita: true,
@@ -521,7 +528,7 @@ function condiciones(hoja: Hoja, propuesta: Propuesta): void {
     hoja.punto(t('condCancelacionMensual'));
   }
   hoja.punto(t('condRemoto'));
-  hoja.punto(t('condItbms'));
+  if (ITBMS.seCobra) hoja.punto(t('condItbms'));
 
   if (propuesta.condiciones.observaciones.trim()) {
     hoja.avanzar(2);

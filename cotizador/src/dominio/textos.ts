@@ -188,7 +188,7 @@ const PROSA: readonly TextoEditable[] = [
     clave: 'condItbms',
     grupo: GRUPO_CONDICIONES,
     titulo: 'Aviso del ITBMS',
-    ayuda: 'Última viñeta de «Condiciones».',
+    ayuda: 'Última viñeta de «Condiciones». Solo sale cuando se cobra ITBMS.',
     defecto:
       'Los precios de esta cotización no incluyen {itbms}: se suma aparte, sobre el pago único y sobre lo mensual por separado.',
     variables: [V_ITBMS],

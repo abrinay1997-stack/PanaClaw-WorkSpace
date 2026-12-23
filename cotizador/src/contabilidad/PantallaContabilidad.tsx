@@ -28,6 +28,7 @@ import { aCentavos, dolares, NOMBRE_METODO, type Metodo } from '../../../compart
 import { mensajeDe } from '../api/fallo';
 import { ES_DEMOSTRACION } from '../api/pedir';
 import { hoyISO } from '../dominio/formato';
+import { ITBMS } from '../dominio/catalogo';
 import { Pastilla, Seccion, BotonDeTema, VolverAlHub } from '../ui/componentes';
 import { descargarTexto } from '../ui/csv';
 import { almacenContabilidad } from './almacenContabilidad';
@@ -179,7 +180,7 @@ function Resumen({ datos }: { datos: ContabilidadDelPeriodo }) {
       <p className="mt-4 text-xs leading-relaxed text-gris">
         Cobrado con ITBMS: <strong className="text-blanco">{dolares(r.cobradoCentavos)}</strong>, de los cuales{' '}
         {dolares(r.itbmsCobradoCentavos)} son ITBMS. El ITBMS que traían las facturas de los gastos: {dolares(r.itbmsPagadoCentavos)}.
-        Lo que se declara a la DGI lo decide la contadora; esto es para ver el pulso del mes.
+        Lo que se declara a la DGI lo decide un contador; esto es para ver el pulso del mes.
       </p>
 
       {r.cobradoPorMetodo.length || r.gastosPorCategoria.length ? (
@@ -248,7 +249,7 @@ function CuentasPorCobrar({ datos }: { datos: ContabilidadDelPeriodo }) {
   return (
     <Seccion
       titulo="Cuentas por cobrar"
-      ayuda={`Propuestas aceptadas que no se han cobrado enteras, con ITBMS, al ${datos.hoy}. La antigüedad corre desde que se aceptaron y no depende del periodo de arriba.`}
+      ayuda={`Propuestas aceptadas que no se han cobrado enteras${ITBMS.seCobra ? ', con ITBMS' : ''}, al ${datos.hoy}. La antigüedad corre desde que se aceptaron y no depende del periodo de arriba.`}
     >
       {a.cuentas.length === 0 ? (
         <p className="text-sm text-gris">Nadie debe nada ahora mismo.</p>
@@ -296,7 +297,7 @@ function Cobros({ datos, desde, hasta }: { datos: ContabilidadDelPeriodo; desde:
   return (
     <Seccion
       titulo="Cobros del periodo"
-      ayuda="Lo que entró, con ITBMS. Se registran desde «Cobros» en el historial; aquí solo se leen."
+      ayuda="Lo que entró. Se registran desde «Cobros» en el historial; aquí solo se leen."
       accion={
         datos.cobros.length ? (
           <button

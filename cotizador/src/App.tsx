@@ -26,6 +26,7 @@ import { FichaCliente } from './clientes/FichaCliente';
 import { PantallaClientes } from './clientes/PantallaClientes';
 import { PantallaContabilidad } from './contabilidad/PantallaContabilidad';
 import { almacen } from './historial/almacen';
+import { ITBMS } from './dominio/catalogo';
 import { PantallaHistorial } from './historial/PantallaHistorial';
 import { congelarTextos, conPlantilla } from './dominio/textos';
 import { cargarPlantilla, plantillaActual, refrescarPlantilla } from './textos/plantilla';
@@ -374,7 +375,9 @@ function BarraDeAcciones({
           <p className="text-base font-semibold text-naranja">{formato(totales.unico)}</p>
           <p className="truncate text-xs text-gris">
             {esCero(totales.mensual)
-              ? 'pago único, más ITBMS'
+              ? ITBMS.seCobra
+                ? 'pago único, más ITBMS'
+                : 'pago único'
               : `pago único · y ${formatoMensual(totales.mensual)}`}
           </p>
         </div>

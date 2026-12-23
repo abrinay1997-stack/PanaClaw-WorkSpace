@@ -12,8 +12,8 @@
 
 import { EMPRESA } from '../datos/empresa';
 import { textoDe } from '../dominio/textos';
-import { catalogo, ITBMS, itemDe } from '../dominio/catalogo';
-import { conImpuesto, esCero, formato, formatoExacto, formatoMensual } from '../dominio/dinero';
+import { catalogo, ITBMS, itemDe, TASA_ITBMS } from '../dominio/catalogo';
+import { conImpuesto, esCero, formato, formatoExacto, formatoMensual, type Dinero } from '../dominio/dinero';
 import { fechaLarga, MONEDA_DECLARADA, sumarDias } from '../dominio/formato';
 import {
   fronterasDe,
@@ -79,7 +79,7 @@ export function mensajeWhatsapp(propuesta: Propuesta): string {
   bloques.push(
     [
       fuerte(`PAGO ÚNICO: ${formato(totales.unico)}`),
-      `+ ${ITBMS.texto}: ${formatoExacto(conImpuesto(totales.unico, ITBMS.tasa).impuesto)} · Total con ITBMS: ${formatoExacto(conImpuesto(totales.unico, ITBMS.tasa).total)}`,
+      ...renglonItbms(totales.unico, ''),
       cobroDe(propuesta),
     ].join('\n'),
   );
@@ -88,7 +88,7 @@ export function mensajeWhatsapp(propuesta: Propuesta): string {
     bloques.push(
       [
         fuerte(`CADA MES: ${formatoMensual(totales.mensual)}`),
-        `+ ${ITBMS.texto}: ${formatoExacto(conImpuesto(totales.mensual, ITBMS.tasa).impuesto)}/mes · Total con ITBMS: ${formatoExacto(conImpuesto(totales.mensual, ITBMS.tasa).total)}/mes`,
+        ...renglonItbms(totales.mensual, '/mes'),
         'Opcional y sin permanencia. Se cancela cuando quieras.',
       ].join('\n'),
     );
@@ -131,7 +131,9 @@ export function mensajeWhatsapp(propuesta: Propuesta): string {
   bloques.push(
     [
       `Válida hasta el ${fechaLarga(sumarDias(propuesta.fecha, propuesta.condiciones.validezDias))}.`,
-      `${MONEDA_DECLARADA} Los precios no incluyen ${ITBMS.texto}, que se suma aparte.`,
+      ITBMS.seCobra
+        ? `${MONEDA_DECLARADA} Los precios no incluyen ${ITBMS.texto}, que se suma aparte.`
+        : MONEDA_DECLARADA,
       ...(propuesta.condiciones.observaciones.trim()
         ? [propuesta.condiciones.observaciones.trim()]
         : []),
@@ -182,4 +184,11 @@ export function numeroPanameno(telefono: string): string | null {
   if (digitos.length === 8 && digitos.startsWith('6')) return `507${digitos}`;
   if (digitos.length === 11 && digitos.startsWith('5076')) return digitos;
   return null;
+}
+
+/** El impuesto de un bloque y su total. Vacío mientras no se cobre ITBMS. */
+function renglonItbms(base: Dinero, sufijo: string): string[] {
+  if (!ITBMS.seCobra) return [];
+  const { impuesto, total } = conImpuesto(base, TASA_ITBMS);
+  return [`+ ${ITBMS.texto}: ${formatoExacto(impuesto)}${sufijo} · Total con ITBMS: ${formatoExacto(total)}${sufijo}`];
 }

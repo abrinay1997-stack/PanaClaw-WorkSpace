@@ -27,13 +27,12 @@ const cobro = (id: number, centavos: number, corrigeA: number | null = null): Co
 });
 
 describe('lo debido: la misma cuenta que el PDF', () => {
-  it('es el pago único con ITBMS, en centavos', () => {
-    // $850 + 7 % ($59.50) = $909.50
-    expect(debidoCentavos([linea('web-corporate')])).toBe(90950);
+  it('es el pago único, sin ITBMS mientras no se cobre, en centavos', () => {
+    expect(debidoCentavos([linea('web-corporate')])).toBe(85000);
   });
 
   it('lo mensual no entra: nunca se mezcla con el pago único', () => {
-    expect(debidoCentavos([linea('web-corporate'), linea('care-base')])).toBe(90950);
+    expect(debidoCentavos([linea('web-corporate'), linea('care-base')])).toBe(85000);
     // Solo mensual: no hay pago único que cobrar.
     expect(debidoCentavos([linea('care-base')])).toBe(0);
   });
@@ -47,7 +46,7 @@ describe('lo debido: la misma cuenta que el PDF', () => {
 
   it('con el rango cerrado a una cifra sí', () => {
     const cerrada = { ...linea('web-start'), precio: { min: 100, max: 100 } };
-    expect(debidoCentavos([cerrada])).toBe(10700);
+    expect(debidoCentavos([cerrada])).toBe(10000);
   });
 });
 
@@ -63,10 +62,10 @@ describe('etapas del pago', () => {
 
   it('con un monto impar de centavos, la segunda etapa se queda con el centavo que sobra', () => {
     // $315.65 = 31565 centavos: la mitad redondeada es 15783 y queda 15782.
-    expect(debido % 2).toBe(1);
-    const [anticipo, saldo] = hitosDe(web, debido, 0)!;
-    expect(anticipo!.centavos).toBe(Math.round(debido / 2));
-    expect(saldo!.centavos).toBe(debido - anticipo!.centavos);
+    const impar = 31565;
+    const [anticipo, saldo] = hitosDe(web, impar, 0)!;
+    expect(anticipo!.centavos).toBe(15783);
+    expect(saldo!.centavos).toBe(15782);
   });
 
   it('cada etapa se da por cubierta cuando lo cobrado la alcanza', () => {

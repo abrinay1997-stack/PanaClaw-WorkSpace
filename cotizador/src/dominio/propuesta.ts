@@ -12,7 +12,7 @@
 
 import type { Hito } from '../../../compartido/cobros';
 import { CERO, conImpuesto, multiplicar, sumar, type Dinero } from './dinero';
-import { ITBMS, itemDe } from './catalogo';
+import { TASA_ITBMS, itemDe } from './catalogo';
 import { textoDe, type Textos } from './textos';
 import { PLANES, type Familia, type Item, type Linea, type PlanSlug, type Totales } from './tipos';
 import { NO_INCLUYE_POR_FAMILIA, NO_INCLUYE_SIEMPRE } from '../datos/textos';
@@ -38,7 +38,7 @@ export function importeDeLinea(linea: Linea): Dinero {
  * invertida: son dinero que el cliente paga, pero no a PanaClaw.
  */
 /**
- * Lo que el cliente debe por el pago único, con ITBMS, en centavos.
+ * Lo que el cliente debe por el pago único, con el ITBMS si se cobra, en centavos.
  *
  * `null` cuando el pago único es un rango sin cerrar: no hay una cifra que
  * cobrar, y elegir un extremo sería inventarla. Es la misma cuenta que enseña el
@@ -76,7 +76,7 @@ export function hitosDe(lineas: readonly Linea[], debido: number | null, cobrado
 export function debidoCentavos(lineas: readonly Linea[]): number | null {
   const { unico } = totalesDe(lineas, []);
   if (unico.min !== unico.max) return null;
-  return Math.round(conImpuesto(unico, ITBMS.tasa).total.min * 100);
+  return Math.round(conImpuesto(unico, TASA_ITBMS).total.min * 100);
 }
 
 export function totalesDe(lineas: readonly Linea[], terceros: Totales['terceros']): Totales {

@@ -36,11 +36,11 @@ function propuesta(numero: string, estado = 'aceptada', cambios: Record<string, 
   ).run(numero, (cambios.negocio as string) ?? 'Negocio de prueba', estado, JSON.stringify(documento), (cambios.eliminada_en as string) ?? null);
 }
 
-const DEBIDO = 31565;
-const ANTICIPO = 15783;
+const DEBIDO = 29500;
+const ANTICIPO = 14750;
 
 describe('cobros contra la base real', () => {
-  it('lo debido es el pago único con ITBMS, y se parte en dos etapas que suman exactamente eso', async () => {
+  it('lo debido es el pago único, y se parte en dos etapas que suman exactamente eso', async () => {
     propuesta('P-1');
     const libro = await cobros.listar(base, 'P-1');
     expect(libro.resumen.debidoCentavos).toBe(DEBIDO);

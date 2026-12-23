@@ -47,7 +47,7 @@ interface PreciosJson {
     planes: PlanWeb[];
     rondaExtra: { precioTexto: string; unidad: string };
   };
-  impuestos: { itbms: { tasa: number; texto: string } };
+  impuestos: { itbms: { nombre: string; seCobra: boolean; tasa: number; texto: string } };
   capacidades: { items: { slug: string; nombre: string; precioTexto: string }[] };
   ebot: {
     nombre: string;
@@ -282,6 +282,14 @@ function rondasEnPalabras(rondas: number): string {
 
 /**
  * El impuesto, tal como lo declara `datos/precios.json → impuestos`.
- * Ningún precio publicado lo incluye: se suma aparte, bloque por bloque.
+ * Ningún precio publicado lo incluye: cuando se cobra, se suma aparte, bloque
+ * por bloque.
  */
-export const ITBMS = precios.impuestos.itbms;
+export const ITBMS: { nombre: string; seCobra: boolean; tasa: number; texto: string } = precios.impuestos.itbms;
+
+/**
+ * La tasa que se aplica de verdad: cero mientras `seCobra` sea `false`. Es la
+ * única que usan las cuentas, para que encender o apagar el impuesto sea cambiar
+ * una palabra en `datos/precios.json` y no perseguirlo por las pantallas.
+ */
+export const TASA_ITBMS: number = ITBMS.seCobra ? ITBMS.tasa : 0;

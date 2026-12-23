@@ -29,7 +29,7 @@ import {
   type NuevoGasto,
   type ResumenContable,
 } from '../compartido/contabilidad';
-import { ITBMS } from '../cotizador/src/dominio/catalogo';
+import { TASA_ITBMS } from '../cotizador/src/dominio/catalogo';
 import { debidoCentavos } from '../cotizador/src/dominio/propuesta';
 import type { Propuesta } from '../cotizador/src/dominio/tipos';
 import { cuerpoJson, ErrorPeticion, texto } from './http';
@@ -321,7 +321,7 @@ async function cobrosDelPeriodo(base: D1Database, desde: string, hasta: string):
 
 async function librosDe(base: D1Database, desde: string, hasta: string) {
   const [gastos, cobros] = await Promise.all([gastosDelPeriodo(base, desde, hasta), cobrosDelPeriodo(base, desde, hasta)]);
-  return { gastos, cobros, resumen: resumirPeriodo(desde, hasta, cobros, gastos, ITBMS.tasa) };
+  return { gastos, cobros, resumen: resumirPeriodo(desde, hasta, cobros, gastos, TASA_ITBMS) };
 }
 
 /** El resumen, la comparación, las cuentas por cobrar y los asientos de un periodo. */

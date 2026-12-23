@@ -49,7 +49,7 @@ export interface NuevoCobro {
 
 export interface ResumenCobros {
   /**
-   * Lo que el cliente debe por el pago único, con ITBMS, en centavos. `null`
+   * Lo que el cliente debe por el pago único, con el ITBMS si se cobra, en centavos. `null`
    * cuando la propuesta tiene un rango sin cerrar: no hay cifra que cobrar, y
    * escoger un extremo sería inventarla.
    */

@@ -17,6 +17,7 @@ import {
 } from '../../../compartido/contabilidad';
 import { ITBMS } from './catalogo';
 
+// La tasa de la ley, se cobre hoy o no: aquí se prueba la cuenta, no la decisión.
 const TASA = ITBMS.tasa;
 
 describe('el ITBMS que viene dentro de un cobro', () => {

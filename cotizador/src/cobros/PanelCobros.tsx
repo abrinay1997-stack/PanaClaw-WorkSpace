@@ -19,6 +19,7 @@ import {
 } from '../../../compartido/cobros';
 import { mensajeDe } from '../api/fallo';
 import { hoyISO } from '../dominio/formato';
+import { ITBMS } from '../dominio/catalogo';
 import { almacenCobros } from './almacenCobros';
 
 const VACIO: LibroDeCobros = {
@@ -100,7 +101,7 @@ export function PanelCobros({ numero }: { numero: string }) {
 
       {cargado && !sinCifra ? (
         <dl className="grid grid-cols-3 gap-3 text-center">
-          <Cifra rotulo="Debe (con ITBMS)" valor={dolares(resumen.debidoCentavos!)} />
+          <Cifra rotulo={ITBMS.seCobra ? 'Debe (con ITBMS)' : 'Debe'} valor={dolares(resumen.debidoCentavos!)} />
           <Cifra rotulo="Cobrado" valor={dolares(resumen.cobradoCentavos)} />
           <Cifra
             rotulo="Falta"

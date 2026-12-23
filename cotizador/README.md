@@ -109,7 +109,14 @@ eBot en su propio bloque cuando lleva eBot.
 
 ---
 
-## El ITBMS, aparte y bloque por bloque
+## El ITBMS: hoy no se cobra
+
+`impuestos.itbms.seCobra` está en `false` en `datos/precios.json`: PanaClaw
+factura menos de B/.36,000 al año, el límite del Decreto Ejecutivo 84 de 2005,
+art. 5. Mientras siga así, ni el PDF, ni la pantalla, ni el mensaje, ni los
+cobros lo suman ni lo mencionan. Al acercarse al límite se cambia esa palabra a
+`true` y vuelve todo lo que sigue.
+
 
 Ningún precio publicado incluye el ITBMS. La tasa vive en
 [`datos/precios.json`](../datos/precios.json) → `impuestos.itbms` y se aplica con

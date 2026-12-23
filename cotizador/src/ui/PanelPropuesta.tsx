@@ -2,7 +2,7 @@
  * La propuesta en construcción: a quién va, qué lleva y cuánto cuesta.
  */
 
-import { ITBMS, itemDe } from '../dominio/catalogo';
+import { ITBMS, itemDe, TASA_ITBMS } from '../dominio/catalogo';
 import { conImpuesto, esCero, esRango, fijo, formato, formatoExacto, formatoMensual, type Dinero } from '../dominio/dinero';
 import { fechaLarga, sumarDias } from '../dominio/formato';
 import { definicion } from '../dominio/textos';
@@ -373,8 +373,8 @@ export function LosDosTotales({
       <header className="px-5 pt-5">
         <h2 className="antetitulo">Precio</h2>
         <p className="mt-1.5 text-sm text-gris">
-          Lo publicado en el catálogo y el ITBMS, calculados solos. El pago único y lo mensual van siempre
-          por separado.
+          {ITBMS.seCobra ? 'Lo publicado en el catálogo y el ITBMS, calculados solos.' : 'Lo publicado en el catálogo.'} El
+          pago único y lo mensual van siempre por separado.
         </p>
       </header>
       <div className={`grid ${hayMensual ? 'sm:grid-cols-2' : ''}`}>
@@ -433,16 +433,18 @@ function BloqueCifra({
     <div className={`p-5 ${conSeparador ? 'border-t border-linea sm:border-t-0 sm:border-l' : ''}`}>
       <h3 className="antetitulo">{rotulo}</h3>
       <p className="mt-2 text-3xl leading-none font-semibold tracking-tight text-naranja">{cifra}</p>
-      <dl className="mt-3 space-y-1 border-t border-linea pt-3 text-xs">
-        <div className="flex justify-between text-gris">
-          <dt>{ITBMS.texto}</dt>
-          <dd>+ {desglose.impuesto}</dd>
-        </div>
-        <div className="flex justify-between font-semibold text-blanco">
-          <dt>Total con ITBMS</dt>
-          <dd>{desglose.total}</dd>
-        </div>
-      </dl>
+      {ITBMS.seCobra ? (
+        <dl className="mt-3 space-y-1 border-t border-linea pt-3 text-xs">
+          <div className="flex justify-between text-gris">
+            <dt>{ITBMS.texto}</dt>
+            <dd>+ {desglose.impuesto}</dd>
+          </div>
+          <div className="flex justify-between font-semibold text-blanco">
+            <dt>Total con ITBMS</dt>
+            <dd>{desglose.total}</dd>
+          </div>
+        </dl>
+      ) : null}
       <p className="mt-3 text-xs text-gris">{pie}</p>
     </div>
   );
@@ -450,7 +452,7 @@ function BloqueCifra({
 
 /** El ITBMS de un bloque y lo que se paga con él, cada bloque por su cuenta. */
 function desgloseDe(base: Dinero, sufijo: string): { impuesto: string; total: string } {
-  const { impuesto, total } = conImpuesto(base, ITBMS.tasa);
+  const { impuesto, total } = conImpuesto(base, TASA_ITBMS);
   return { impuesto: `${formatoExacto(impuesto)}${sufijo}`, total: `${formatoExacto(total)}${sufijo}` };
 }
 
@@ -592,7 +594,7 @@ export function PanelCondiciones({ propuesta, despachar }: { propuesta: Propuest
     { clave: 'condCancelacion', nombre: 'qué pasa si se cancela' },
     ...(hayMensual ? [{ clave: 'condCancelacionMensual', nombre: 'cómo se cancela un plan mensual' }] : []),
     { clave: 'condRemoto', nombre: 'cómo se trabaja' },
-    { clave: 'condItbms', nombre: 'el aviso del ITBMS', valores: { itbms: ITBMS.texto } },
+    ...(ITBMS.seCobra ? [{ clave: 'condItbms', nombre: 'el aviso del ITBMS', valores: { itbms: ITBMS.texto } }] : []),
   ];
 
   return (

@@ -120,26 +120,21 @@ describe('regla 2 · el documento no puede enseñar la suma prohibida', () => {
   });
 });
 
-describe('ITBMS · aparte, y bloque por bloque', () => {
-  it('lo único y lo mensual llevan cada uno su impuesto, y ninguno suma al otro', () => {
+describe('ITBMS · mientras no se cobre, no aparece', () => {
+  it('lo único y lo mensual salen tal como se publican, y ninguno suma al otro', () => {
     const texto = textoDelPdf(generarPdf(propuesta([linea('web-corporate'), linea('care-base')])));
-    // 7 % de $850 y de $35, cada uno sobre su propio bloque.
-    expect(texto).toContain('$59.50');
-    expect(texto).toContain('$909.50');
-    expect(texto).toContain('$2.45/mes');
-    expect(texto).toContain('$37.45/mes');
-    // $909.50 + $37.45 no existe como número, ni con impuesto ni sin él.
-    expect(texto).not.toContain('$946.95');
+    expect(texto).toContain('$850');
+    expect(texto).toContain('$35/mes');
+    expect(texto).not.toContain('ITBMS');
+    expect(texto).not.toContain('$909.50');
+    // $850 + $35 no existe como número.
     expect(texto).not.toContain('$885');
   });
 
-  it('declara que ningún precio lo incluye', () => {
-    expect(textoDelPdf(generarPdf(propuesta([linea('web-start')])))).toContain('no incluyen ITBMS 7 %');
-  });
-
-  it('el impuesto de un rango se calcula en sus dos extremos', () => {
+  it('un rango sale con sus dos extremos publicados', () => {
     const texto = textoDelPdf(generarPdf(propuesta([linea('aud-medio'), linea('seg-protegida')])));
-    expect(texto).toContain('$2.10\u2013$4.20/mes');
+    expect(texto).toContain('$30\u2013$60/mes');
+    expect(texto).not.toContain('ITBMS');
   });
 });
 
